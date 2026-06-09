@@ -55,6 +55,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         dbUser.setUsername(user.getUsername());
         dbUser.setFirstName(user.getFirstName());
         dbUser.setLastName(user.getLastName());
+        dbUser.setEmail(user.getEmail());
         dbUser.setAge(user.getAge());
 
         if (user.getPassword() != null && !user.getPassword().isBlank()) {
@@ -87,17 +88,18 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Override
     @Transactional
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserDetails userDetails = userDao.getUserByUsername(username);
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        UserDetails userDetails = userDao.getUserByEmail(email);
         if (userDetails == null) {
-            throw new UsernameNotFoundException(String.format("User with username %s not found", username));
+            throw new UsernameNotFoundException(
+                    String.format("User with email %s not found", email));
         }
         Hibernate.initialize(userDetails.getAuthorities());
         return userDetails;
     }
 
     @Override
-    public User findByUsername(String username) {
-        return userDao.getUserByUsername(username);
+    public User getUserByEmail(String email) {
+        return userDao.getUserByEmail(email);
     }
 }

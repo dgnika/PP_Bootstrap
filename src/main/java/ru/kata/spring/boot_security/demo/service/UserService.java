@@ -23,5 +23,5 @@ public interface UserService {
 
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException;
 
-    User findByUsername(String username);
+    User getUserByEmail(String email);
 }
